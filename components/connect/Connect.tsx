@@ -3,6 +3,7 @@ import React, { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Mail, Github, Linkedin, Twitter, MessageSquare, User, AtSign, ArrowUpRight } from 'lucide-react'
 import emailjs from "@emailjs/browser";
+import { supabase } from "@/lib/supabase";
 
 
 
@@ -25,12 +26,13 @@ const Connect = () => {
         const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
         if (!serviceId || !templateId || !publicKey) {
-            alert("EmailJS environment variables are missing!");
+            alert("Failed to send message. please contact by details given below.");
             console.error("Missing EmailJS keys:", { serviceId, templateId, publicKey });
             return;
         }
 
         try {
+            // Send Email via EmailJS
             const result = await emailjs.sendForm(
                 serviceId,
                 templateId,
@@ -38,11 +40,34 @@ const Connect = () => {
                 publicKey
             );
             console.log("EmailJS Result:", result.text);
+
+            if (supabase) {
+                const { error: supabaseError } = await supabase
+                    .from('Portfolio')
+                    .insert([
+                        {
+                            name: formState.name,
+                            email: formState.email,
+                            message: formState.message,
+                            created_at: new Date().toISOString()
+                        }
+                    ]);
+
+                if (supabaseError) {
+                    console.error("Supabase Error:", supabaseError);
+                } else {
+                    console.log("Data inserted into Supabase successfully");
+                }
+            } else {
+                console.warn("Supabase client not initialized. Skipping database insertion.");
+            }
+
             alert("Message sent successfully!");
             formRef.current.reset();
+            setFormState({ name: '', email: '', message: '' });
         } catch (err) {
             alert("Failed to send message. Check console for details.");
-            console.error("EmailJS Error:", err);
+            console.error("Error:", err);
         }
     };
 
