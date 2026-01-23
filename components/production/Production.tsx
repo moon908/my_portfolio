@@ -205,8 +205,8 @@ const Production = () => {
                 </div>
             </div>
 
-            {/* Huge Background Text */}
-            <div className="absolute -bottom-20 -right-20 text-[20rem] font-black text-white/[0.02] pointer-events-none select-none uppercase tracking-tighter">
+            {/* Huge Background Text - Hidden on mobile to prevent horizontal overflow */}
+            <div className="absolute -bottom-20 -right-20 text-[20rem] font-black text-white/[0.02] pointer-events-none select-none uppercase tracking-tighter hidden lg:block">
                 UNIFY
             </div>
         </section>

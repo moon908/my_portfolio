@@ -219,8 +219,8 @@ const Connect = () => {
                 </div>
             </div>
 
-            {/* Background Text Decor */}
-            <div className="absolute top-1/2 left-[-5%] text-[15rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter -rotate-90 origin-center -translate-y-1/2">
+            {/* Background Text Decor - Hidden on mobile */}
+            <div className="absolute top-1/2 left-[-5%] text-[15rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter -rotate-90 origin-center -translate-y-1/2 hidden lg:block">
                 Connect
             </div>
 

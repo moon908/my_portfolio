@@ -118,11 +118,11 @@ const AiProject = () => {
                     ))}
                 </div>
 
-                {/* Background watermarks */}
-                <div className="absolute top-1/2 right-[-5%] text-[12rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter rotate-90 origin-center">
+                {/* Background watermarks - Hidden on mobile */}
+                <div className="absolute top-1/2 right-[-5%] text-[12rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter rotate-90 origin-center hidden lg:block">
                     Artificial
                 </div>
-                <div className="absolute bottom-0 left-[5%] text-[12rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter">
+                <div className="absolute bottom-0 left-[5%] text-[12rem] font-bold text-foreground/2 pointer-events-none select-none uppercase tracking-tighter hidden lg:block">
                     Intel
                 </div>
             </div>
