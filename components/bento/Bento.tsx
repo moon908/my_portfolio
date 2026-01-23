@@ -47,6 +47,28 @@ const Bento = () => {
         <section id="projects" className="py-24 md:py-40 bg-background overflow-hidden">
             <div className="container mx-auto px-6 md:px-12 lg:px-20">
 
+                {/* Header Section */}
+                <div className="mb-16 md:mb-24 flex flex-col items-center text-center relative z-10">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+                        viewport={{ once: true }}
+                    >
+                        <span className="px-5 py-2 rounded-full border border-blue-500/20 bg-blue-500/5 text-[10px] md:text-xs font-black tracking-[0.3em] uppercase text-blue-500 mb-8 inline-block backdrop-blur-sm">
+                            Curated Collection
+                        </span>
+                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-foreground mb-8 leading-[1.1]">
+                            Best landing pages <br className="hidden md:block" /> by me
+                        </h2>
+                        <div className="flex items-center gap-4 justify-center">
+                            <div className="h-px w-12 bg-border" />
+                            <div className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+                            <div className="h-px w-12 bg-border" />
+                        </div>
+                    </motion.div>
+                </div>
+
                 {/* Bento Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[300px]">
                     {images.map((item, idx) => (
@@ -60,7 +82,7 @@ const Bento = () => {
                                 delay: idx * 0.1,
                                 ease: [0.21, 0.47, 0.32, 0.98]
                             }}
-                            className={`${item.className} group relative overflow-hidden rounded-[2rem] border border-border bg-secondary/30`}
+                            className={`${item.className} group relative overflow-hidden rounded-4xl border border-border bg-secondary/30`}
                         >
                             <div className="absolute inset-0 transition-transform duration-1000 group-hover:scale-110">
                                 <Image

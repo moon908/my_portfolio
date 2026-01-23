@@ -150,7 +150,7 @@ const Footer = () => {
                                 >
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-blue-500 transition-colors">Call me</p>
                                     <p className="text-sm font-medium flex items-center gap-2">
-                                        +91 9322306822
+                                        +91 8010347901
                                         <Phone className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 transition-all" />
                                     </p>
                                 </a>

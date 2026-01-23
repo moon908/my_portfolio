@@ -53,83 +53,51 @@ const Production = () => {
                     </motion.h2>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
 
-                    {/* Visual Side */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1 }}
-                        className="lg:col-span-7 group relative"
-                    >
-                        <div className="relative rounded-[2rem] overflow-hidden shadow-[0_0_100px_rgba(255,255,255,0.05)] aspect-video md:aspect-[16/10]">
-                            <img
-                                src={mainProject.image}
-                                alt={mainProject.title}
-                                className="w-full h-full object-cover transition-all duration-1000 scale-100 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-transparent to-transparent"></div>
-
-                            {/* Floating Stats or Overlay */}
-                            <div className="absolute bottom-10 left-10 right-10 flex flex-wrap gap-4 md:gap-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                                <div className="flex items-center gap-2 text-background/80">
-                                    <Zap className="w-4 h-4 text-yellow-400" />
-                                    <span className="text-sm font-bold tracking-tight">Lightning Fast</span>
-                                </div>
-                                <div className="flex items-center gap-2 text-background/80">
-                                    <Database className="w-4 h-4 text-blue-400" />
-                                    <span className="text-sm font-bold tracking-tight">Scalable DB</span>
-                                </div>
-                                <div className="flex items-center gap-2 text-background/80">
-                                    <Layout className="w-4 h-4 text-purple-400" />
-                                    <span className="text-sm font-bold tracking-tight">Production Ready</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Animated decorative frame */}
-                        <div className="absolute inset-0 border border-white/5 rounded-[2rem] -translate-x-4 -translate-y-4 -z-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
-                    </motion.div>
-
-                    {/* Content Side */}
-                    <div className="lg:col-span-5 space-y-10">
+                    {/* Content Side - Left */}
+                    <div className="lg:col-span-5 space-y-12">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="space-y-4"
+                            className="space-y-6"
                         >
-                            <h3 className="text-sm font-bold text-blue-400 uppercase tracking-[0.4em]">{mainProject.subtitle}</h3>
-                            <h4 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter">{mainProject.title}</h4>
-                            <p className="text-lg text-background/60 leading-relaxed font-light">
+                            <div className="space-y-2">
+                                <h3 className="text-sm font-black text-blue-500 uppercase tracking-[0.5em]">{mainProject.subtitle}</h3>
+                                <h4 className="text-5xl md:text-7xl font-black tracking-tighter leading-tight">{mainProject.title}</h4>
+                            </div>
+
+                            <p className="text-xl text-background/60 leading-relaxed font-light max-w-xl">
                                 {mainProject.description}
                             </p>
                         </motion.div>
 
-                        {/* Features List */}
-                        <ul className="grid grid-cols-1 gap-4">
+                        {/* Features Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
                             {mainProject.features.map((feature, i) => (
-                                <motion.li
+                                <motion.div
                                     key={i}
-                                    initial={{ opacity: 0, x: 20 }}
+                                    initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="flex items-center gap-4 group/item"
+                                    transition={{ delay: i * 0.05 }}
+                                    className="flex items-start gap-3 group/item"
                                 >
-                                    <CheckCircle2 className="w-5 h-5 text-blue-400 group-hover:scale-125 transition-transform" />
-                                    <span className="text-sm font-medium tracking-tight text-background/80">{feature}</span>
-                                </motion.li>
+                                    <div className="mt-1 p-1 rounded-md bg-blue-500/10 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
+                                        <CheckCircle2 className="w-3 h-3" />
+                                    </div>
+                                    <span className="text-sm font-semibold tracking-tight text-background/80 leading-snug">{feature}</span>
+                                </motion.div>
                             ))}
-                        </ul>
+                        </div>
 
-                        {/* Tech Stack Horizontal Scroll */}
-                        <div className="space-y-4 pt-4">
-                            <p className="text-[0.6rem] font-bold uppercase tracking-[0.3em] text-background/40">Technology Stack</p>
+                        {/* Tech Stack */}
+                        <div className="space-y-4 pt-4 border-t border-white/5">
+                            <p className="text-[0.6rem] font-black uppercase tracking-[0.3em] text-white/30">Technology Stack</p>
                             <div className="flex flex-wrap gap-2">
                                 {mainProject.tech.map((tag) => (
-                                    <span key={tag} className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[0.65rem] font-bold uppercase tracking-wider text-background/70 hover:bg-white/10 transition-colors">
+                                    <span key={tag} className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[0.65rem] font-bold uppercase tracking-wider text-white/50 hover:bg-white/10 hover:text-white transition-all cursor-default">
                                         {tag}
                                     </span>
                                 ))}
@@ -137,27 +105,102 @@ const Production = () => {
                         </div>
 
                         {/* Primary Action Buttons */}
-                        <div className="flex items-center gap-8 pt-6">
-                            <a
+                        <div className="flex flex-wrap items-center gap-6 pt-4">
+                            <motion.a
                                 href={mainProject.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-10 py-5 bg-background text-foreground rounded-full font-bold text-sm uppercase tracking-widest shadow-2lx hover:scale-105 transition-all flex items-center gap-3 active:scale-95"
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="px-8 py-4 bg-white text-black rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl hover:bg-blue-600 hover:text-white transition-all flex items-center gap-3"
                             >
-                                Live Demo
+                                Launch Application
                                 <ExternalLink className="w-4 h-4" />
-                            </a>
-                            <a
+                            </motion.a>
+                            <motion.a
                                 href={mainProject.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-background/60 hover:text-background transition-all"
+                                whileHover={{ x: 5 }}
+                                className="group flex items-center gap-3 text-xs font-black uppercase tracking-widest text-white/40 hover:text-white transition-all"
                             >
-                                Source Code
+                                Repository
                                 <Github className="w-5 h-5 transition-transform group-hover:rotate-12" />
-                            </a>
+                            </motion.a>
                         </div>
                     </div>
+
+                    {/* Visual Side - Right */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, ease: [0.21, 0.47, 0.32, 0.98] }}
+                        className="lg:col-span-7 relative"
+                    >
+                        {/* Browser-like Container */}
+                        <div className="relative rounded-3xl overflow-hidden bg-[#1a1a1a] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.1)] group">
+                            {/* Browser Header */}
+                            <div className="h-10 bg-white/5 border-b border-white/10 flex items-center px-6 gap-2">
+                                <div className="flex gap-1.5">
+                                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/20" />
+                                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20" />
+                                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/20" />
+                                </div>
+                                <div className="mx-auto w-1/2 h-5 rounded-md bg-white/5 flex items-center justify-center">
+                                    <span className="text-[10px] text-white/20 font-medium tracking-tight">unify-pm.vercel.app</span>
+                                </div>
+                            </div>
+
+                            {/* Image with dynamic hover overlay */}
+                            <div className="relative aspect-[16/10] overflow-hidden">
+                                <img
+                                    src={mainProject.image}
+                                    alt={mainProject.title}
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                                />
+                                <div className="absolute inset-0 bg-blue-600/10 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+
+                                {/* Floating Badges Overlay */}
+                                <div className="absolute top-6 right-6 flex flex-col gap-3">
+                                    {[
+                                        { icon: Zap, text: "Lightning Fast", color: "text-amber-400" },
+                                        { icon: ShieldCheck, text: "Secure RBAC", color: "text-emerald-400" }
+                                    ].map((badge, i) => (
+                                        <motion.div
+                                            key={i}
+                                            initial={{ opacity: 0, x: 20 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            transition={{ delay: 0.5 + (i * 0.1) }}
+                                            className="px-4 py-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center gap-3"
+                                        >
+                                            <badge.icon className={`w-3.5 h-3.5 ${badge.color}`} />
+                                            <span className="text-[10px] font-black uppercase tracking-widest text-white">{badge.text}</span>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Background Decorative Cards */}
+                        <div className="absolute -top-12 -right-12 w-64 h-64 bg-blue-500/10 blur-3xl rounded-full -z-10 animate-pulse"></div>
+                        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-500/10 blur-3xl rounded-full -z-10"></div>
+
+                        {/* Floating Tech Indicators */}
+                        <motion.div
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute -bottom-8 right-12 px-6 py-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl z-20 hidden md:flex items-center gap-4"
+                        >
+                            <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+                                <Database className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                                <p className="text-[10px] font-black text-white/50 uppercase tracking-widest">Real-time Data</p>
+                                <p className="text-sm font-bold text-white">PostgreSQL + Supabase</p>
+                            </div>
+                        </motion.div>
+                    </motion.div>
 
                 </div>
             </div>

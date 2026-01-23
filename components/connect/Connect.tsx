@@ -129,7 +129,7 @@ const Connect = () => {
                                 </div>
                                 <div>
                                     <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Call Me</p>
-                                    <p className="text-lg font-bold tracking-tight">+91 9322306822</p>
+                                    <p className="text-lg font-bold tracking-tight">+91 8010347901</p>
                                 </div>
                             </motion.a>
                         </div>
