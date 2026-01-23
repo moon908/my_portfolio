@@ -13,7 +13,7 @@ const Navbar = () => {
     }, [])
 
     return (
-        <div className='fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-6'>
+        <div className='fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-6 overflow-hidden'>
             <nav
                 className={`w-full max-w-7xl flex items-center justify-between px-6 py-4 bg-background/80 backdrop-blur-md md:px-8 rounded-full border border-border shadow-lg transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
                     }`}

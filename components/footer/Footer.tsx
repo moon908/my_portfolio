@@ -145,7 +145,7 @@ const Footer = () => {
                                     </p>
                                 </a>
                                 <a
-                                    href="tel:+919322306822"
+                                    href="tel:+918010347901"
                                     className="group block space-y-1 pt-2"
                                 >
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-blue-500 transition-colors">Call me</p>
