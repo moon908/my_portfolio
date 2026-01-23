@@ -94,8 +94,8 @@ const Bento = () => {
                                 />
                             </div>
 
-                            {/* Hover Actions Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-end p-6 gap-3">
+                            {/* Actions Overlay - Always visible on mobile, hover on desktop */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 flex items-end justify-end p-4 md:p-6 gap-2 md:gap-3">
                                 <motion.button
                                     onClick={() => window.open(item.url, "_blank")}
                                     whileHover={{ scale: 1.05, y: -2 }}
