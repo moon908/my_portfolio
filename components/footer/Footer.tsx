@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Twitter, Instagram, Mail, ArrowUpRight, Heart, Cpu } from 'lucide-react'
+import { Github, Linkedin, Twitter, Instagram, Mail, ArrowUpRight, Heart, Cpu, Phone } from 'lucide-react'
 import Link from 'next/link'
 
 const Footer = () => {
@@ -10,7 +10,6 @@ const Footer = () => {
     const socialLinks = [
         { icon: <Github className="w-5 h-5" />, href: "https://github.com/moon908", label: "Github" },
         { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/siddhesh-moon-0b17b6201/", label: "LinkedIn" },
-        { icon: <Twitter className="w-5 h-5" />, href: "#", label: "Twitter" },
         { icon: <Instagram className="w-5 h-5" />, href: "#", label: "Instagram" }
     ];
 
@@ -145,6 +144,16 @@ const Footer = () => {
                                         <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 transition-all" />
                                     </p>
                                 </a>
+                                <a
+                                    href="tel:+919322306822"
+                                    className="group block space-y-1 pt-2"
+                                >
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-blue-500 transition-colors">Call me</p>
+                                    <p className="text-sm font-medium flex items-center gap-2">
+                                        +91 9322306822
+                                        <Phone className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 transition-all" />
+                                    </p>
+                                </a>
                                 <div className="pt-4">
                                     <Link
                                         href="#connect"
@@ -175,15 +184,10 @@ const Footer = () => {
                         viewport={{ once: true }}
                         className="flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-muted-foreground"
                     >
-                        <div className="flex items-center gap-2 group cursor-default">
-                            Built with
-                            <Heart className="w-3 h-3 text-red-500 fill-red-500 group-hover:scale-125 transition-transform" />
-                            using
-                            <span className="text-foreground">Next.js</span>
-                        </div>
+
                         <div className="flex items-center gap-2">
                             <Cpu className="w-3 h-3" />
-                            Deployed on <span className="text-foreground">Vercel</span>
+                            Open to <span className="text-foreground">Oportunities</span>
                         </div>
                     </motion.div>
                 </div>

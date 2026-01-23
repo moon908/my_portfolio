@@ -17,7 +17,7 @@ const Production = () => {
             "Dashboard with Analytics",
         ],
         tech: ["Next.js 16", "TypeScript", "PostgreSQL", "Tailwind CSS", "Supabase", "Clerk Auth"],
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
+        image: "prod.png",
         link: "https://unify-pm.vercel.app/",
         github: "https://github.com/moon908/hr_erp"
     }
@@ -67,7 +67,7 @@ const Production = () => {
                             <img
                                 src={mainProject.image}
                                 alt={mainProject.title}
-                                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100"
+                                className="w-full h-full object-cover transition-all duration-1000 scale-100 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-transparent to-transparent"></div>
 

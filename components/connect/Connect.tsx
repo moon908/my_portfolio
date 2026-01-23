@@ -1,7 +1,7 @@
 "use client"
 import React, { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Send, Mail, Github, Linkedin, Twitter, MessageSquare, User, AtSign, ArrowUpRight } from 'lucide-react'
+import { Send, Mail, Github, Linkedin, Twitter, MessageSquare, User, AtSign, ArrowUpRight, Phone } from 'lucide-react'
 import emailjs from "@emailjs/browser";
 import { supabase } from "@/lib/supabase";
 
@@ -116,30 +116,22 @@ const Connect = () => {
                                 </div>
                             </motion.a>
 
-                            {/* Social Links */}
-                            <div className="flex items-center gap-4 pt-4">
-                                {[
-                                    { icon: <Github className="w-5 h-5" />, href: "https://github.com/moon908", label: "Github" },
-                                    { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/siddhesh-moon-0b17b6201/", label: "LinkedIn" },
-                                    { icon: <Twitter className="w-5 h-5" />, href: "#", label: "Twitter" }
-                                ].map((social, i) => (
-                                    <motion.a
-                                        key={i}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: 0.3 + (i * 0.1) }}
-                                        whileHover={{ y: -5 }}
-                                        className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm"
-                                        title={social.label}
-                                    >
-                                        {social.icon}
-                                    </motion.a>
-                                ))}
-                            </div>
+                            <motion.a
+                                href="tel:+919322306822"
+                                initial={{ opacity: 0, x: -20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.25 }}
+                                className="flex items-center gap-4 group cursor-pointer"
+                            >
+                                <div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-all duration-500">
+                                    <Phone className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Call Me</p>
+                                    <p className="text-lg font-bold tracking-tight">+91 9322306822</p>
+                                </div>
+                            </motion.a>
                         </div>
                     </div>
 

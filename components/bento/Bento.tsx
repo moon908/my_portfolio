@@ -8,27 +8,37 @@ const Bento = () => {
     const images = [
         {
             id: 1,
-            image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000",
+            image: "/juice.png",
+            url: "https://fruitjuice-five.vercel.app/",
+            github: "https://github.com/moon908/fruitjuice",
             className: "md:col-span-2 md:row-span-2"
         },
         {
             id: 2,
-            image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000",
+            image: "/hydra2.png",
+            url: "https://hydra-vr-chi.vercel.app/",
+            github: "https://github.com/moon908/hydra_vr",
             className: "md:col-span-2 md:row-span-1"
         },
         {
             id: 3,
-            image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000",
+            image: "/drink.png",
+            url: "https://gsap-cocktails-pi-five.vercel.app/",
+            github: "https://github.com/moon908/gsap_cocktails",
             className: "md:col-span-1 md:row-span-1"
         },
         {
             id: 4,
-            image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000",
+            image: "/clothes.png",
+            url: "https://street-wear-two.vercel.app/",
+            github: "https://github.com/moon908/street_wear",
             className: "md:col-span-1 md:row-span-1"
         },
         {
             id: 5,
-            image: "https://images.unsplash.com/photo-1551288049-bbbda536339a?q=80&w=1000",
+            image: "/apple2.png",
+            url: "https://apple-design-web-dev.vercel.app/",
+            github: "https://github.com/moon908/apple-design-web-dev",
             className: "md:col-span-4 md:row-span-1"
         }
     ];
@@ -65,17 +75,19 @@ const Bento = () => {
                             {/* Hover Actions Overlay */}
                             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-end p-6 gap-3">
                                 <motion.button
+                                    onClick={() => window.open(item.url, "_blank")}
                                     whileHover={{ scale: 1.05, y: -2 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-xl font-bold text-[10px] tracking-widest uppercase transition-colors hover:bg-blue-600 shadow-2xl backdrop-blur-md"
+                                    className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-xl font-bold text-[10px] tracking-widest uppercase transition-all hover:bg-blue-600 shadow-2xl backdrop-blur-md cursor-pointer"
                                 >
                                     <ExternalLink className="w-3 h-3" />
                                     View
                                 </motion.button>
                                 <motion.button
+                                    onClick={() => window.open(item.github, "_blank")}
                                     whileHover={{ scale: 1.05, y: -2 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="flex items-center gap-2 px-4 py-2 bg-background/40 border border-border text-foreground rounded-xl font-bold text-[10px] tracking-widest uppercase backdrop-blur-md transition-colors hover:bg-foreground hover:text-background shadow-2xl"
+                                    className="flex items-center gap-2 px-4 py-2 bg-background/40 border border-border text-foreground rounded-xl font-bold text-[10px] tracking-widest uppercase backdrop-blur-md transition-all hover:bg-foreground hover:text-background shadow-2xl cursor-pointer"
                                 >
                                     <Github className="w-3 h-3" />
                                     Source

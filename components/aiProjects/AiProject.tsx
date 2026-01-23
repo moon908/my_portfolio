@@ -10,7 +10,7 @@ const projects = [
         category: "Medical Expert with 6 AI Doctors",
         description: "An AI medical assistant is a smart healthcare tool that helps with basic medical support, symptom guidance, and routine tasks, making healthcare faster and more efficient",
         tech: ["NextJS", "ReactJS", "Typescript", "TailwindCSS", "Supabase", "Vapi"],
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2000&auto=format&fit=crop",
+        image: "/fermi.png",
         link: "https://fermi-ai.vercel.app/",
         github: "https://github.com/moon908/Fermi_ai",
         icon: <Brain className="w-6 h-6" />
@@ -21,7 +21,7 @@ const projects = [
         category: "AI Voice Learning Management System",
         description: "An AI LMS app is a smart learning platform that uses artificial intelligence to personalize education, track progress, and improve the learning experience for students and educators.",
         tech: ["LangChain", "LangGraph", "React", "Python", "TailwindCSS", "Typescript"],
-        image: "https://images.unsplash.com/photo-1684188151594-3866bc040cbd?q=80&w=2000&auto=format&fit=crop",
+        image: "/converso.png",
         link: "https://ai-tutor-black-ten.vercel.app/",
         github: "https://github.com/moon908/AI-Tutor",
         icon: <Bot className="w-6 h-6" />
@@ -59,7 +59,7 @@ const AiProject = () => {
                             className="group relative"
                         >
                             {/* Card Content */}
-                            <div className="relative z-10 bg-secondary/30 border border-border rounded-[2.5rem] overflow-hidden backdrop-blur-sm flex flex-col h-full hover:border-foreground/20 transition-colors duration-500">
+                            <div onClick={() => window.open(project.link, "_blank")} className="relative z-10 bg-secondary/30 border border-border rounded-[2.5rem] overflow-hidden backdrop-blur-sm flex flex-col h-full hover:border-foreground/20 transition-colors duration-500 cursor-pointer">
 
                                 {/* Image Container */}
                                 <div className="relative aspect-video overflow-hidden">
